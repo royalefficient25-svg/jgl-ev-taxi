@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>JGL EV TAXI | Yangon ↔ Taungoo</title>
+<meta name="claude:search" content="Booking site for JGL EV TAXI, a door-to-door electric taxi between Yangon and Taungoo. Riders pick a date, seats and pickup points, choose KBZPay or WavePay, and look up bookings. White and navy, English and Myanmar.">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Noto+Sans+Myanmar:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--fg:#0b1f3a;--mut:#5a6b82;--soft:#f1f5f9;--line:#d5deea;--navy:#0b1f3a;--cy:#00b8d9;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#081528;--fg:#eef4fb;--mut:#9fb0c8;--soft:#10223d;--line:#27405f;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#081528;--fg:#eef4fb;--mut:#9fb0c8;--soft:#10223d;--line:#27405f;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 Manrope,'Noto Sans Myanmar',sans-serif}
+.w{max-width:880px;margin:auto;padding:0 16px}
+header,.hero,footer{background:var(--navy);color:#fff}
+header .w{display:flex;justify-content:space-between;align-items:center;padding-block:12px}
+header b{font-size:1.15rem}button,input,select{font:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:8px;padding:10px 14px}
+header button{background:none;color:#fff}
+.hero{padding:20px 0 90px}h1{font-size:clamp(1.8rem,7vw,3rem);line-height:1.25;margin:0;font-weight:800}
+.hero p{margin:8px 0;color:#c7d6ea}svg{display:block;width:100%;max-width:460px;margin:12px auto 0}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:16px}
+#book{margin-top:-70px;box-shadow:0 12px 30px #0002}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+label{display:block;font-size:.85rem;color:var(--mut)}
+input,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)}
+.tabs{display:flex;gap:8px;margin-bottom:12px}.tabs button,.seat{flex:1}
+.on{background:var(--navy)!important;color:#fff!important;border-color:var(--cy)!important}
+.go{width:100%;background:var(--cy);border:0;color:#04162b;font-weight:800;margin-top:14px;padding:14px}
+button:disabled{opacity:.4;cursor:not-allowed}:focus-visible{outline:3px solid var(--cy)}
+.seats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:300px}
+.drv{grid-column:span 2;background:var(--soft);border-radius:8px;padding:10px;text-align:center}
+h2{font-size:1.25rem;margin:4px 0 10px}h3{font-size:1rem;margin:14px 0 6px}
+table{width:100%;border-collapse:collapse}td{padding:4px 0}td+td{text-align:right}.bk{border-top:1px solid var(--line);padding:10px 0;white-space:pre-line}.bk button,.row button{padding:5px 9px;margin:4px 4px 0 0;font-size:.85rem}.row{display:grid;grid-template-columns:1fr 100px auto;gap:6px;align-items:center;margin-top:6px}#msg{color:#d9480f;font-weight:600}footer{padding:24px 0;margin-top:24px;font-size:.9rem}[hidden]{display:none!important}
+</style></head><body>
+<header><div class="w"><b>JGL EV TAXI</b><span><button id="adm" hidden>Admin</button> <button id="lang">မြန်မာ</button></span></div></header>
+<section class="hero"><div class="w">
+<h1 data-t="h1">Yangon ↔ Taungoo, from your door</h1>
+<p data-t="tag">Door-to-Door Electric Taxi Service</p>
+<svg viewBox="0 0 400 150" role="img" aria-label="White electric SUV">
+<path fill="#fff" d="M20 108V82q4-12 30-18l52-8q35-32 75-34h75q45 2 72 36l45 10q14 6 14 22v18z"/>
+<path fill="#1c365c" d="M118 57q28-24 60-26h25v28zM212 31h40q30 2 50 29l-90-1z"/>
+<path stroke="#00b8d9" stroke-width="4" d="M22 86h30M352 76h28"/>
+<g fill="#07111f" stroke="#c7d6ea" stroke-width="7"><circle cx="92" cy="112" r="25"/><circle cx="308" cy="112" r="25"/></g></svg>
+<p style="text-align:center">Toyota bZ3X <span data-t="ev">electric SUV</span></p>
+</div></section>
+<main class="w">
+<div class="card" id="book">
+<div class="tabs"><button id="ow" class="on" data-t="ow">One-way</button><button id="rt" data-t="rt">Round trip</button></div>
+<div class="grid">
+<label><span data-t="route">Route</span><select id="route"><option value="YT">Yangon → Taungoo</option><option value="TY">Taungoo → Yangon</option></select></label>
+<label><span data-t="dep">Departure date</span><input type="date" id="d1"></label>
+<label><span data-t="time">Time</span><select id="t1"><option>06:00</option><option>13:00</option></select></label>
+<label id="l2" hidden><span data-t="ret">Return date</span><input type="date" id="d2"></label>
+<label id="l3" hidden><span data-t="rtime">Return time</span><select id="t2"><option>06:00</option><option>13:00</option></select></label>
+<label><span data-t="pax">Passengers</span><select id="pax"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+</div>
+<button class="go" id="search" data-t="search">Choose seats</button></div>
+
+<div id="step" hidden>
+<div class="card"><h2 data-t="seat">Select seats</h2><div id="maps"></div></div>
+<div class="card"><h2 data-t="door">Pickup and drop-off</h2><div class="grid" id="places"></div></div>
+<div class="card"><h2 data-t="you">Passenger and payment</h2><div class="grid">
+<label><span data-t="name">Full name</span><input id="name" autocomplete="name"></label>
+<label><span data-t="phone">Phone (09…)</span><input id="phone" type="tel" inputmode="tel"></label>
+<label><span data-t="pay">Pay with</span><select id="pay"><option>KBZPay</option><option>WavePay</option><option>Cash</option></select></label>
+<label><span data-t="txn">Transaction ID (if already paid)</span><input id="txn"></label></div>
+<p><span data-t="payhelp">Pay by KBZPay or WavePay to this number, then enter the transaction ID. Staff verify it before your booking is paid.</span> <b>09775181950</b></p>
+<div id="total"></div><button class="go" id="ok" data-t="confirm">Confirm booking</button></div></div>
+<p id="msg" role="alert"></p>
+
+<div class="card"><h2 data-t="look">My bookings</h2>
+<label><span data-t="q">Booking number or phone</span><input id="q"></label>
+<button class="go" id="find" data-t="find">Find booking</button><div id="res"></div></div>
+<p data-t="note">Seat 1 is the front seat (70,000 MMK). Seats 2 to 4 are back seats (60,000 MMK). Fares below use the latest price list.</p>
+<section id="admin" hidden><div class="card" id="vcard"><h2>Verify ticket</h2><label>Scan the QR with your phone camera, or enter a ticket ID<input id="code"></label><button id="check">Check ticket</button><div id="ver"></div></div>
+<div class="card"><h2>Tickets</h2><button id="walk">New walk-in booking</button><p>Fill in the booking form above, then tap Verify payment or Issue pay-on-board below.</p><label>Search ticket, booking, name or phone<input id="ts"></label><label>Cancellation reason<input id="why"></label><div id="tix"></div></div><div class="card"><h2>Admin dashboard</h2><p id="note" role="status"></p>
+<div class="grid"><label>Period<select id="per"><option value="0">Today</option><option value="1">Yesterday</option><option value="w">This week</option><option value="m">This month</option><option value="c">Custom</option></select></label><label>From<input type="date" id="from"></label><label>To<input type="date" id="to"></label></div>
+<div id="stats"></div><h3>Upcoming trips</h3><div id="trips"></div></div>
+<div class="card"><h2>Bookings and payments</h2><label>Search name, phone, number or transaction<input id="find2"></label><button id="csv">Export CSV</button><div id="list"></div></div>
+<div class="card"><h2>Fares and township charges (MMK)</h2><div id="prices"></div></div></section>
+</main>
+<footer><div class="w">JGL EV TAXI, Yangon ↔ Taungoo</div></footer>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);let cfg=null,orders=[],rev={},admin=false,dl=null,first=true;
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),mmk=n=>(+n||0).toLocaleString('en')+' MMK';
+const day=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+function quote(ls,a,b){if(!cfg||!ls[0])return null;const c=ls[0].dir==='YT'?['y','t']:['t','y'],f=(k,n)=>cfg[k].find(x=>x.n===n&&!x.off);
+const x=f(c[0],a),z=f(c[1],b),base=ls.reduce((t,l)=>t+l.seats.reduce((u,q)=>u+(q===1?cfg.front:cfg.back),0),0),pick=x?x.f*ls.length:0,drop=z?z.f*ls.length:0;
+return{base,pick,drop,total:base+pick+drop,ok:!!(x&&z)}}
+function total(){const q=quote(legs.map((l,i)=>({dir:l.dir,seats:sel[i]})),$('pick0')?.value,$('drop0')?.value);
+$('total').innerHTML=q?`<table><tr><td>${T('base')}</td><td>${mmk(q.base)}</td></tr><tr><td>${T('px')}</td><td>${mmk(q.pick)}</td></tr><tr><td>${T('dx')}</td><td>${mmk(q.drop)}</td></tr><tr><td><b>${T('total')}</b></td><td><b>${mmk(q.total)}</b></td></tr></table>`:'Prices are not loaded yet.'}
+
+const MY={h1:'ရန်ကုန် ↔ တောင်ငူ၊ အိမ်တိုင်ရာရောက်',tag:'အိမ်တိုင်ရာရောက် လျှပ်စစ်တက္ကစီ ဝန်ဆောင်မှု',ev:'လျှပ်စစ်ကား',ow:'အသွား',rt:'အသွားအပြန်',route:'ခရီးစဉ်',dep:'ထွက်ခွာမည့်ရက်',time:'အချိန်',ret:'ပြန်မည့်ရက်',rtime:'ပြန်ချိန်',pax:'ခရီးသည်ဦးရေ',search:'ထိုင်ခုံရွေးမည်',seat:'ထိုင်ခုံရွေးပါ',door:'ကြိုမည့်နေရာနှင့် ပို့မည့်နေရာ',you:'ခရီးသည်နှင့် ငွေပေးချေမှု',name:'အမည်',phone:'ဖုန်းနံပါတ် (09…)',pay:'ငွေပေးချေနည်း',txn:'ငွေလွှဲအမှတ် (ပေးပြီးလျှင်)',payhelp:'ငွေလက်ခံမည့်နံပါတ် မသတ်မှတ်ရသေးပါ။ ဝန်ထမ်းအတည်ပြုသည်အထိ ဘိုကင်သည် ငွေပေးချေရန်စောင့်ဆိုင်းဆဲဖြစ်ပါမည်။',confirm:'ဘိုကင်အတည်ပြုမည်',look:'ကျွန်ုပ်၏ဘိုကင်များ',q:'ဘိုကင်နံပါတ် သို့မဟုတ် ဖုန်း',find:'ရှာမည်',note:'အချိန်နှင့် ကားခ (တစ်ခုံ ၃၅,၀၀၀ ကျပ်) သည် JGL မှ အတည်မပြုမီ နမူနာသာဖြစ်ပါသည်။',pick:'ကြိုမည့်',drop:'ပို့မည့်',tw:'မြို့နယ်',wd:'ရပ်ကွက်',st:'လမ်းနှင့် အိမ်အမှတ်',base:'အခြေခံကားခ',px:'ကြိုခ အပို',dx:'ပို့ခ အပို',out:'အသွား',back:'အပြန်',driver:'ယာဉ်မောင်း',total:'စုစုပေါင်း'};
+const EN={pick:'Pickup',drop:'Drop-off',tw:'township',wd:'ward',st:'street and house no.',base:'Base route fare',px:'Pickup extra charge',dx:'Drop-off extra charge',out:'Outbound',back:'Return',driver:'Driver',total:'Total'};
+document.querySelectorAll('[data-t]').forEach(e=>EN[e.dataset.t]=e.textContent);
+let my=false,round=false,db=null,uid=null,taken={},sel=[[],[]],legs=[];
+const T=k=>(my?MY:EN)[k],say=(a,b)=>$('msg').textContent=my?b:a;
+function places(){const c=$('route').value==='YT'?['y','t']:['t','y'],old=[...$('places').querySelectorAll('input,select')].map(e=>e.value);
+$('places').innerHTML=['pick','drop'].map((k,i)=>`<div><h3>${T(k)} (${c[i]==='y'?'Yangon':'Taungoo'})</h3><label>${T(k)} ${T('tw')}<select id="${k}0"><option value="">—</option>${(cfg?cfg[c[i]]:[]).filter(x=>!x.off).map(x=>`<option value="${esc(x.n)}">${esc(x.n)} (+${mmk(x.f)})</option>`).join('')}</select></label><label>${T(k)} ${T('wd')}<input id="${k}1"></label><label>${T(k)} ${T('st')}<input id="${k}2"></label></div>`).join('');
+[...$('places').querySelectorAll('input,select')].forEach((e,i)=>{if(old[i])e.value=old[i]});$('pick0').onchange=$('drop0').onchange=total}
+function maps(){const n=+$('pax').value;$('maps').innerHTML=legs.map((l,i)=>`<h3>${T(i?'back':'out')}: ${l.dir==='YT'?'Yangon → Taungoo':'Taungoo → Yangon'}, ${l.date} ${l.time}</h3><div class="seats"><div class="drv">${T('driver')}</div>${[1,2,3,4].map(s=>`<button class="seat${sel[i].includes(s)?' on':''}" data-l="${i}" data-s="${s}" aria-pressed="${sel[i].includes(s)}" ${taken[l.key+s]?'disabled':''}>${s}</button>`).join('')}</div>`).join('');
+total()}
+$('maps').onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=sel[b.dataset.l],s=+b.dataset.s,i=a.indexOf(s);if(i>=0)a.splice(i,1);else{a.push(s);if(a.length>+$('pax').value)a.shift()}maps()};
+function reset(){$('step').hidden=true;sel=[[],[]]}
+['route','d1','d2','t1','t2','pax'].forEach(i=>$(i).onchange=reset);
+function trip(r){round=r;$('rt').className=r?'on':'';$('ow').className=r?'':'on';$('l2').hidden=$('l3').hidden=!r;reset()}
+$('ow').onclick=()=>trip(false);$('rt').onclick=()=>trip(true);
+const now=new Date(),today=new Date(now-now.getTimezoneOffset()*6e4).toISOString().slice(0,10);$('d1').min=$('d2').min=today;
+$('search').onclick=()=>{const r=$('route').value,d=$('d1').value,d2=$('d2').value;say('','');
+if(!d||d<today||(round&&(!d2||d2<d||(d2===d&&$('t2').value<=$('t1').value))))return say('Choose a valid date. The return must be after departure.','ရက်စွဲ မှန်ကန်စွာရွေးပါ။');
+legs=[[r,d,$('t1').value]];if(round)legs.push([r==='YT'?'TY':'YT',d2,$('t2').value]);
+legs=legs.map(([dir,date,time])=>({dir,date,time,key:`${date}_${dir}_${time.replace(':','')}_`}));
+sel=[[],[]];$('step').hidden=false;places();maps();$('step').scrollIntoView()};
+$('ok').onclick=async()=>{const n=+$('pax').value,v=i=>$(i).value.trim(),Q=quote(legs.map((l,i)=>({dir:l.dir,seats:sel[i]})),$('pick0').value,$('drop0').value),phone=v('phone').replace(/[\s-]/g,'');
+if(legs.some((l,i)=>sel[i].length!==n))return say(`Select ${n} seat(s) on each trip.`,'ခရီးစဉ်တိုင်းအတွက် ထိုင်ခုံရွေးပါ။');
+if(['pick0','pick1','pick2','drop0','drop1','drop2','name'].some(i=>!v(i))||!/^(\+?959|09)\d{7,9}$/.test(phone))return say('Fill in both addresses, your name and a valid phone number.','လိပ်စာ၊ အမည်နှင့် ဖုန်းနံပါတ် မှန်ကန်စွာဖြည့်ပါ။');
+if(!db||!uid)return say('Bookings cannot be saved in this view. Open the page while signed in.','ဤနေရာတွင် ဘိုကင်သိမ်း၍မရပါ။ အကောင့်ဝင်ပြီး ဖွင့်ပါ။');
+if(!Q||!Q.ok)return say('Choose serviced townships. Prices must be loaded.','ဝန်ဆောင်မှုရသော မြို့နယ်ရွေးပါ။');
+$('ok').disabled=true;const mine=[];
+try{for(const[i,l]of legs.entries())for(const s of sel[i]){const ref=db.doc('seats/'+l.key+s);
+if(!(await ref.acquire({holder:uid,ttlMs:15000})).acquired)throw 'taken';
+const x=await ref.get();if(x.exists&&x.data().u)throw 'taken';await ref.set({u:uid});mine.push(ref)}
+const id='JGL-'+Date.now().toString(36).toUpperCase(),o=db.doc('orders/'+uid),x=await o.get(),list=x.exists?[...x.data().list]:[];
+list.push({id,name:v('name'),phone,pay:v('pay'),txn:v('txn'),total:Q.total,base:Q.base,pick:Q.pick,drop:Q.drop,status:'awaiting payment',legs:legs.map((l,i)=>({dir:l.dir,date:l.date,time:l.time,seats:sel[i]})),pickup:[v('pick0'),v('pick1'),v('pick2')],dropoff:[v('drop0'),v('drop1'),v('drop2')],at:new Date().toISOString()});
+await o.set({list});reset();say(`Booked. Your number is ${id}. Payment awaits confirmation.`,`ဘိုကင်ရပါပြီ။ နံပါတ် ${id}။ ငွေပေးချေမှု အတည်ပြုရန် စောင့်ဆိုင်းဆဲ။`);$('q').value=id;find()}
+catch(e){for(const r of mine)await r.delete().catch(()=>{});say(e==='taken'?'That seat was just taken. Choose another.':'The booking was not saved. Please try again.',e==='taken'?'ထိုထိုင်ခုံ ယူပြီးဖြစ်ပါသည်။':'ဘိုကင်မသိမ်းရပါ။ ထပ်ကြိုးစားပါ။')}
+$('ok').disabled=false};
+async function find(){const r=$('res');if(!db||!uid){r.textContent=my?'အကောင့်ဝင်ရန် လိုအပ်ပါသည်။':'Sign in to see your bookings.';return}
+try{const x=await db.doc('orders/'+uid).get(),q=$('q').value.trim().toUpperCase(),l=(x.exists?x.data().list:[]).filter(b=>!q||b.id===q||b.phone===q);
+const st={};for(const b of l){const z=await db.doc('reviews/'+b.id).get();if(z.exists)st[b.id]=z.data().status}
+const P=await db.doc('passes/'+uid).get(),mine=P.exists?P.data().t||{}:{};
+r.replaceChildren(...(l.length?l:[null]).map(b=>{const p=document.createElement('p');p.style.whiteSpace='pre-line';p.textContent=b?`${b.id} (${st[b.id]||b.status})\n${b.legs.map(g=>`${g.dir==='YT'?'Yangon → Taungoo':'Taungoo → Yangon'}, ${g.date} ${g.time}, seat ${g.seats.join(', ')}`).join('\n')}\n${b.name}, ${b.pay}, ${b.total.toLocaleString()} MMK`:(my?'ဘိုကင်မတွေ့ပါ။':'No booking found.');if(b)for(const t of mine[b.id]||[])p.append(ticket(t,tstat(t,st[b.id])));return p}))}
+catch(e){r.textContent=my?'ဖတ်၍မရပါ။':'Could not load bookings. Try again.'}}
+$('find').onclick=find;
+$('lang').onclick=()=>{my=!my;document.documentElement.lang=my?'my':'en';$('lang').textContent=my?'English':'မြန်မာ';document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T(e.dataset.t));say('','');$('res').textContent='';if(!$('step').hidden){places();maps()}};
+
+const rows=()=>orders.map(b=>{const r=rev[b.id]||{},q=quote(b.legs,b.pickup[0],b.dropoff[0]),st=r.status||'pending',due=q?.ok?q.total:b.total,got=(r.paid||0)-(r.refunded||0);
+return{...b,r,st,due,got,owe:['cancelled','rejected','refunded'].includes(st)?0:Math.max(due-(r.paid||0),0),bad:!q?.ok||q.total!==b.total,dup:!!b.txn&&orders.some(o=>o.id!==b.id&&o.txn===b.txn)}});
+function draw(){if(!admin)return;const t=new Date(),p=$('per').value;if(p!=='c'){const a=new Date(t),z=new Date(t);if(p==='1'){a.setDate(a.getDate()-1);z.setDate(z.getDate()-1)}if(p==='w')a.setDate(a.getDate()-(a.getDay()+6)%7);if(p==='m')a.setDate(1);$('from').value=day(a);$('to').value=day(z)}
+const inR=d=>d&&day(new Date(d))>=$('from').value&&day(new Date(d))<=$('to').value,all=rows(),R=all.filter(b=>inR(b.at)),n=(...s)=>R.filter(b=>s.includes(b.st)).length,sum=(a,f)=>a.reduce((x,b)=>x+f(b),0),month=day(t).slice(0,7);
+$('stats').innerHTML='<table>'+[['Bookings',R.length],['Confirmed / paid / completed',n('confirmed','paid','completed')],['Pending verification',n('pending')],['Cancelled / rejected',n('cancelled','rejected','refunded')],['Booked value (active)',mmk(sum(R.filter(b=>!['cancelled','rejected','refunded'].includes(b.st)),b=>b.due))],['Collected in period (verified)',mmk(sum(all.filter(b=>inR(b.r.paidAt)),b=>b.got))],['Collected this month',mmk(sum(all.filter(b=>b.r.paidAt&&day(new Date(b.r.paidAt)).startsWith(month)),b=>b.got))],['Unpaid (period)',mmk(sum(R,b=>b.owe))],['Refunded (period)',mmk(sum(R,b=>b.r.refunded||0))]].map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td></tr>`).join('')+'</table>';
+const tr={};all.filter(b=>!['cancelled','rejected','refunded'].includes(b.st)).forEach(b=>b.legs.filter(l=>l.date>=day(t)).forEach(l=>{const k=`${l.date} ${l.time} ${l.dir==='YT'?'Yangon → Taungoo':'Taungoo → Yangon'}`;tr[k]=(tr[k]||0)+l.seats.length}));
+$('trips').innerHTML=Object.keys(tr).sort().map(k=>`<div>${esc(k)}: ${tr[k]} booked, ${4-tr[k]} free</div>`).join('')||'No upcoming bookings.';
+const q=$('find2').value.toLowerCase();$('list').innerHTML=R.filter(b=>[b.id,b.name,b.phone,b.txn].join(' ').toLowerCase().includes(q)).sort((a,b)=>b.at.localeCompare(a.at)).map(b=>`<div class="bk">${esc(`${b.id} (${b.st})
+${b.name}, ${b.phone}
+${b.legs.map(l=>`${l.dir} ${l.date} ${l.time}, seat ${l.seats}`).join('\n')}
+Pickup: ${b.pickup.join(', ')}
+Drop-off: ${b.dropoff.join(', ')}
+Base ${mmk(b.base)}, pickup +${mmk(b.pick)}, drop-off +${mmk(b.drop)}
+Total ${mmk(b.due)}, paid ${mmk(b.r.paid)}, owing ${mmk(b.owe)}
+${b.pay}, transaction ${b.txn||'none'}`)}${b.bad?'\n⚠ Submitted total differs from the price list. Check before accepting.':''}${b.dup?'\n⚠ Transaction ID used on another booking.':''}
+${[['confirmed','Confirm'],['onboard','Issue pay-on-board'],['paid','Verify payment'],['completed','Complete'],['cancelled','Cancel'],['rejected','Reject'],['refunded','Mark refunded']].map(a=>`<button data-id="${esc(b.id)}" data-a="${a[0]}">${a[1]}</button>`).join('')}</div>`).join('')||'No bookings in this period.'}
+['per','from','to','find2'].forEach(i=>$(i).oninput=()=>{if(i==='from'||i==='to')$('per').value='c';draw()});
+$('list').onclick=async e=>{const x=e.target.dataset,b=rows().find(o=>o.id===x.id);if(!x.a||!b)return;const r={...b.r},now=new Date().toISOString();
+if(x.a==='paid'){if(orders.some(o=>o.id!==b.id&&b.txn&&o.txn===b.txn&&rev[o.id]?.paid))return $('note').textContent='That transaction ID is already on a paid booking.';r.paid=b.due;r.paidAt=r.paidAt||now}
+if(x.a==='refunded'){if(!r.paid)return $('note').textContent='Nothing has been collected to refund.';r.refunded=r.paid}
+if(['cancelled','rejected','refunded'].includes(b.st)&&['confirmed','onboard','paid','completed'].includes(x.a))return $('note').textContent='This booking is closed. Ask the customer to book again.';
+r.status=x.a==='onboard'?'confirmed':x.a;r.log=[...(r.log||[]),{s:x.a,by:uid,at:now}];
+try{await db.doc('reviews/'+b.id).set(r);if(x.a==='paid'||x.a==='onboard')await issue(b,x.a==='paid'?'PAID':'PAY ON BOARD');if(['cancelled','rejected','refunded'].includes(x.a))for(const l of b.legs)for(const n of l.seats)await db.doc(`seats/${l.date}_${l.dir}_${l.time.replace(':','')}_${n}`).delete();$('note').textContent=`${b.id}: ${x.a}`}catch(e){$('note').textContent='Not saved. Try again.'}};
+$('csv').onclick=async()=>{const c=v=>{v=String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'},h=['Booking','Name','Phone','Trips','Pickup','Drop-off','Base','Pickup extra','Drop-off extra','Total','Paid','Refunded','Owing','Method','Status','Paid at','Transaction'];
+const d=[h,...rows().filter(b=>day(new Date(b.at))>=$('from').value&&day(new Date(b.at))<=$('to').value).map(b=>[b.id,b.name,b.phone,b.legs.map(l=>`${l.dir} ${l.date} ${l.time} seat ${l.seats}`).join('; '),b.pickup.join(', '),b.dropoff.join(', '),b.base,b.pick,b.drop,b.due,b.r.paid||0,b.r.refunded||0,b.owe,b.pay,b.st,b.r.paidAt,b.txn])];
+try{await dl.save({filename:`jgl-${$('from').value}-${$('to').value}.csv`,data:'\ufeff'+d.map(x=>x.map(c).join(',')).join('\r\n')})}catch(e){$('note').textContent='Export did not run.'}};
+function prices(){if(!admin||!cfg)return;const row=(k,x,i)=>`<div class="row"><span>${esc(x.n)}${x.off?' (off)':''}</span><input type="number" min="0" step="500" value="${+x.f}" aria-label="${esc(x.n)}" data-k="${k}" data-i="${i}"><button data-k="${k}" data-t2="${i}">${x.off?'Enable':'Disable'}</button></div>`;
+$('prices').innerHTML=`<div class="grid"><label>Front seat<input type="number" id="front" value="${+cfg.front}"></label><label>Back seat<input type="number" id="back" value="${+cfg.back}"></label></div>`+['y','t'].map(k=>`<h3>${k==='y'?'Yangon':'Taungoo'}</h3>${cfg[k].map((x,i)=>row(k,x,i)).join('')}<div class="row"><input id="new${k}" placeholder="New area"><input type="number" id="fee${k}" placeholder="Charge"><button data-add="${k}">Add</button></div>`).join('')}
+const copy=()=>JSON.parse(JSON.stringify(cfg)),save=async c=>{try{await db.doc('config/pricing').set(c);$('note').textContent='Prices saved.'}catch(e){$('note').textContent='Prices not saved.'}};
+$('prices').onchange=e=>{const t=e.target,v=t.value===''?NaN:+t.value;if(!(v>=0))return;const c=copy();if(t.dataset.k)c[t.dataset.k][t.dataset.i].f=v;else if(t.id==='front'||t.id==='back')c[t.id]=v;else return;save(c)};
+$('prices').onclick=e=>{const d=e.target.dataset,c=copy();if(d.t2){const x=c[d.k][d.t2];x.off=!x.off;save(c)}if(d.add){const n=$('new'+d.add).value.trim(),f=$('fee'+d.add).value;if(n&&f!==''&&+f>=0&&!c[d.add].some(x=>x.n===n)){c[d.add].push({n,f:+f});save(c)}}};
+const URL0='https://claude.ai/artifact/H4Cmswnywm3rZeXLz785By#t-',me=Math.random().toString(36).slice(2);let passes={};
+const route=d=>d==='YT'?'Yangon → Taungoo':'Taungoo → Yangon',closed=['cancelled','rejected','refunded'];
+const tstat=(t,r)=>r==='refunded'?'Refunded':closed.includes(r)||t.s==='cancelled'?'Cancelled':t.s==='used'?'Used':'Valid';
+async function edit(u,fn){const ref=db.doc('passes/'+u);if(!(await ref.acquire({holder:me,ttlMs:5000})).acquired)throw 'busy';const d=await ref.get(),t=d.exists?JSON.parse(JSON.stringify(d.data().t||{})):{};fn(t);await ref.set({t})}
+const stamp=(a,why='')=>({a,why,by:uid,at:new Date().toISOString()});
+const issue=(b,pay)=>edit(b.uid,t=>{if(t[b.id])return t[b.id].forEach(x=>{if(x.pay!==pay){x.pay=pay;x.h.push(stamp(pay))}});
+t[b.id]=b.legs.map((l,i)=>({k:Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join(''),id:`${b.id}-T${i+1}`,ref:b.id,name:b.name,phone:b.phone,dir:l.dir,date:l.date,time:l.time,seats:l.seats,pick:i?b.dropoff:b.pickup,drop:i?b.pickup:b.dropoff,total:b.due,pay,s:'valid',h:[stamp('issued')]}))});
+function canvas(t,state){const c=document.createElement('canvas');c.width=840;c.height=1360;const g=c.getContext('2d'),put=(v,x,y,size=30,col='#0b1f3a',w=760)=>{g.fillStyle=col;g.font=`700 ${size}px Manrope,'Noto Sans Myanmar',sans-serif`;g.fillText(v,x,y,w)};
+g.fillStyle='#fff';g.fillRect(0,0,840,1360);g.fillStyle='#0b1f3a';g.fillRect(0,0,840,150);g.fillStyle='#00b8d9';g.fillRect(0,150,840,10);
+put('JGL EV TAXI',40,80,56,'#fff');put('Door-to-Door Electric Taxi Service',40,125,26,'#fff');put(route(t.dir),40,235,52);
+[['Passenger',t.name],['Phone',t.phone],['Date and time',`${t.date}  ${t.time}`],['Seat',t.seats.map(n=>n===1?'1 (front)':n+' (back)').join(', ')],['Pickup',t.pick.join(', ')],['Drop-off',t.drop.join(', ')],['Booking total (all trips)',mmk(t.total)],['Payment',t.pay]].forEach(([k,v],i)=>{put(k,40,295+i*75,22,'#5a6b82');put(v,40,328+i*75)});
+const q=qrcode(0,'M');q.addData(URL0+t.k);q.make();const n=q.getModuleCount(),m=Math.floor(380/n),x0=(840-n*m)/2;g.fillStyle='#000';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x))g.fillRect(x0+x*m,900+y*m,m,m);
+put(`Ticket ${t.id}`,40,1310,28);put(state.toUpperCase(),640,1310,32,state==='Valid'?'#087f5b':'#c92a2a',180);return c}
+function ticket(t,state){const d=document.createElement('div'),i=new Image(),b=document.createElement('button');i.src=canvas(t,state).toDataURL();i.alt=`E-ticket ${t.id}, ${state}`;i.style.cssText='display:block;width:100%;max-width:420px;border:1px solid var(--line);margin:10px 0';b.textContent='Download PDF';b.onclick=()=>pdf(t,state);d.append(i,b);return d}
+async function pdf(t,state){try{const P=new jspdf.jsPDF({unit:'pt',format:[420,680]});P.addImage(canvas(t,state).toDataURL('image/jpeg',.92),'JPEG',0,0,420,680);await dl.save({filename:t.id+'.pdf',data:P.output('blob')})}catch(e){say('The PDF was not downloaded. You can screenshot the ticket.','PDF မရပါ။ လက်မှတ်ကို screenshot ရိုက်ပါ။')}}
+const all=()=>Object.entries(passes).flatMap(([u,t])=>Object.values(t).flat().map(x=>({...x,u,state:tstat(x,rev[x.ref]?.status)})));
+function tickets(){if(!admin)return;const q=$('ts').value.toLowerCase();$('tix').innerHTML=all().filter(t=>[t.id,t.ref,t.name,t.phone].join(' ').toLowerCase().includes(q)).sort((a,b)=>b.h[0].at.localeCompare(a.h[0].at)).map(t=>`<div class="bk">${esc(`${t.id} (${t.state}, ${t.pay})
+${t.name}, ${t.phone}
+${route(t.dir)}, ${t.date} ${t.time}, seat ${t.seats}
+${t.h.map(h=>`${h.a} ${new Date(h.at).toLocaleString()} by ${h.by===uid?'you':'staff '+String(h.by).slice(-6)} ${h.why}`).join('\n')}`)}
+<button data-v="${esc(t.k)}">Open</button><button data-p="${esc(t.k)}">PDF</button><button data-c="${esc(t.k)}">Cancel ticket</button></div>`).join('')||'No tickets yet.'}
+function verify(code){const t=all().find(x=>x.k===code||x.id===code.toUpperCase()),v=$('ver');if(!t){v.textContent=code?'Not a valid ticket.':'';return}v.replaceChildren(ticket(t,t.state));
+const p=document.createElement('p');p.textContent=`Status: ${t.state}. Payment: ${t.pay}.`;v.prepend(p);if(t.state==='Valid'){const b=document.createElement('button');b.textContent='Mark as used (boarding)';b.onclick=()=>change(t,'used','',code);v.append(b)}}
+async function change(t,to,why,code){try{await edit(t.u,m=>{const x=m[t.ref].find(y=>y.k===t.k);if(x.s!=='valid'||closed.includes(rev[t.ref]?.status))throw 'done';x.s=to;x.h.push(stamp(to,why))});$('note').textContent=`${t.id}: ${to}`}catch(e){$('note').textContent=e==='done'?'This ticket is already used or cancelled.':'Not saved. Try again in a few seconds.'}if(code)setTimeout(()=>verify(code),500)}
+$('ts').oninput=tickets;$('check').onclick=()=>verify($('code').value.trim());$('walk').onclick=()=>$('book').scrollIntoView();
+$('tix').onclick=e=>{const d=e.target.dataset,t=all().find(x=>x.k===(d.v||d.p||d.c));if(!t)return;if(d.p)pdf(t,t.state);if(d.v){$('code').value=t.id;verify(t.id);$('vcard').scrollIntoView()}if(d.c){const w=$('why').value.trim();w?change(t,'cancelled',w):$('note').textContent='Enter a cancellation reason first.'}};
+function scanned(){const k=location.hash.startsWith('#t-')&&location.hash.slice(3);if(!k)return;if(!admin)return say('Only authorised staff can verify tickets.','ဝန်ထမ်းများသာ စစ်ဆေးနိုင်ပါသည်။');$('admin').hidden=false;$('code').value=k;verify(k);$('vcard').scrollIntoView()}
+addEventListener('hashchange',scanned);
+$('adm').onclick=()=>{$('admin').hidden=!$('admin').hidden;if(!$('admin').hidden)$('admin').scrollIntoView()};
+(async()=>{try{const u=await window.claude?.use('user');uid=u&&await u.id();db=await window.claude?.use('db');
+dl=await window.claude?.use('downloads');$('csv').hidden=!dl;
+db?.doc('config/pricing').onSnapshot(d=>{if(!d.exists)return;cfg=d.data();prices();draw();if(!$('step').hidden){places();total()}},()=>{});
+db?.collection('seats').onSnapshot(s=>{taken={};s.docs.forEach(d=>{if(d.data().u)taken[d.id]=1});if(!$('step').hidden){sel=sel.map((a,i)=>a.filter(n=>!legs[i]||!taken[legs[i].key+n]));maps()}},()=>{});
+admin=!!(db&&u&&await u.canEdit());$('adm').hidden=!admin;if(admin){const fail=()=>$('note').textContent='Live data is unavailable. Reload to retry.';
+db.collection('orders').onSnapshot(s=>{const list=s.docs.flatMap(d=>(d.data().list||[]).map(b=>({...b,uid:d.id})));if(!first&&list.length>orders.length){$('note').textContent='New booking received.';document.title='● New booking | JGL'}orders=list;first=false;draw()},fail);
+db.collection('reviews').onSnapshot(s=>{rev={};s.docs.forEach(d=>rev[d.id]=d.data());draw();tickets()},fail);
+let seen=false;db.collection('passes').onSnapshot(s=>{passes={};s.docs.forEach(d=>passes[d.id]=d.data().t||{});tickets();if(!seen){seen=true;scanned()}},fail)}
+else{scanned();if(uid)db?.doc('passes/'+uid).onSnapshot(()=>find(),()=>{})}
+}catch(e){}})();
+</script></body></html>
